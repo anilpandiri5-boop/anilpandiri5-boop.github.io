@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workday AgenticOps — Agentic Automation for Enterprise Workday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; scroll-behavior: smooth; }
+  body { background: #F5EDE2; color: #1A1210; font-family: 'DM Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  /* Nav links hidden below 640px (replaces the sc-if showNavLinks logic) */
+  #nav-links { display: flex; gap: clamp(12px, 2.5vw, 28px); }
+  @media (max-width: 639px) { #nav-links { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="site-nav" style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 60px; padding: 0 clamp(20px, 5%, 72px); display: flex; justify-content: space-between; align-items: center; transition: background 0.3s, border-bottom 0.3s;">
+  <a href="#top" style="text-decoration: none; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: -0.01em; color: #1A1210; white-space: nowrap;">Workday <span style="color: #C06840;">AgenticOps</span></a>
+  <div style="display: flex; gap: clamp(12px, 3vw, 32px); align-items: center;">
+    <div id="nav-links">
+      <a href="#modules" style="font-size: 13px; text-decoration: none; color: #655850; font-family: 'DM Sans', sans-serif; white-space: nowrap;">Frameworks</a>
+      <a href="#services" style="font-size: 13px; text-decoration: none; color: #655850; font-family: 'DM Sans', sans-serif; white-space: nowrap;">Services</a>
+      <a href="#usecases" style="font-size: 13px; text-decoration: none; color: #655850; font-family: 'DM Sans', sans-serif; white-space: nowrap;">Use Cases</a>
+    </div>
+    <a href="#contact" style="font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; text-decoration: none; background: #C06840; color: #F5EDE2; padding: 8px 18px; border-radius: 3px; white-space: nowrap;">Book a Call</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="top" style="position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 60px clamp(20px, 5%, 72px) clamp(48px, 7vh, 88px); overflow: hidden; background: #F5EDE2;">
+  <div aria-hidden="true" style="position: absolute; right: -5%; top: 50%; transform: translateY(-53%); font-family: 'Syne', sans-serif; font-weight: 800; font-size: min(63vw, 860px); line-height: 1; color: #ECE3D8; pointer-events: none; user-select: none; letter-spacing: -0.04em; z-index: 0;">W</div>
+  <div style="position: relative; z-index: 1; max-width: 1100px; width: 100%;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: clamp(20px, 4vh, 48px);">
+      <div style="width: 7px; height: 7px; border-radius: 50%; background: #C06840; flex-shrink: 0;"></div>
+      <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #7A6E64;">Agentic ERP Automation &amp; Consulting</span>
+    </div>
+    <h1 style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(38px, 8.5vw, 112px); line-height: 1.0; letter-spacing: -0.03em; color: #1A1210; margin: 0 0 clamp(24px, 4vh, 48px); overflow-wrap: break-word;">
+      <span style="display: block;">Agentic Automation</span>
+      <span style="display: block;">for Enterprise</span>
+      <span style="display: block; color: #C06840;">Workday.</span>
+    </h1>
+    <div style="height: 1px; background: #D4C8BC; margin-bottom: clamp(20px, 3vh, 36px); max-width: 860px;"></div>
+    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: clamp(20px, 4vw, 48px);">
+      <p style="font-family: 'DM Sans', sans-serif; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.65; color: #5C5248; margin: 0; flex: 1 1 260px; max-width: 500px;">Plug-and-play agentic frameworks and consulting services for Workday HCM, Finance, integrations, testing, AMS, and ERP process orchestration.</p>
+      <div style="display: flex; gap: 10px; flex-shrink: 0; flex-wrap: wrap;">
+        <a href="#contact" style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; background: #1A1210; color: #F5EDE2; padding: 13px 26px; border-radius: 3px; white-space: nowrap; display: inline-block;">Book a Consultation</a>
+        <a href="#modules" style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; border: 1.5px solid #C4B8AE; color: #1A1210; padding: 13px 26px; border-radius: 3px; white-space: nowrap; display: inline-block;">Explore Frameworks →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div style="background: #1A1210; padding: 13px 0; overflow: hidden; border-top: 1px solid #2A2018; border-bottom: 1px solid #2A2018;">
+  <div style="display: flex; width: max-content; animation: ticker 42s linear infinite;">
+    <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A4E44; white-space: nowrap;">HCM Automation &nbsp;·&nbsp; Finance Automation &nbsp;·&nbsp; Integration Orchestration &nbsp;·&nbsp; Agentic Testing Framework &nbsp;·&nbsp; AMS Support &nbsp;·&nbsp; Implementation Advisory &nbsp;·&nbsp; Workday Prism &nbsp;·&nbsp; Workday Extend &nbsp;·&nbsp; ERP Advisory &nbsp;·&nbsp; Hire-to-Retire &nbsp;·&nbsp; Order-to-Cash &nbsp;·&nbsp; Procure-to-Pay &nbsp;·&nbsp; Lockbox Validation &nbsp;·&nbsp; Supplier Onboarding &nbsp;·&nbsp; Payment Matching &nbsp;·&nbsp; Regression Testing &nbsp;·&nbsp;&nbsp;</span>
+    <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A4E44; white-space: nowrap;">HCM Automation &nbsp;·&nbsp; Finance Automation &nbsp;·&nbsp; Integration Orchestration &nbsp;·&nbsp; Agentic Testing Framework &nbsp;·&nbsp; AMS Support &nbsp;·&nbsp; Implementation Advisory &nbsp;·&nbsp; Workday Prism &nbsp;·&nbsp; Workday Extend &nbsp;·&nbsp; ERP Advisory &nbsp;·&nbsp; Hire-to-Retire &nbsp;·&nbsp; Order-to-Cash &nbsp;·&nbsp; Procure-to-Pay &nbsp;·&nbsp; Lockbox Validation &nbsp;·&nbsp; Supplier Onboarding &nbsp;·&nbsp; Payment Matching &nbsp;·&nbsp; Regression Testing &nbsp;·&nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<!-- PROBLEM SECTION -->
+<section style="background: #1A1210; padding: clamp(64px, 8vw, 120px) clamp(20px, 5%, 72px);">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div data-reveal="" style="opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease;">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px;">
+        <div style="width: 20px; height: 1px; background: #C06840;"></div>
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5A4E44;">The Problem</span>
+      </div>
+      <h2 style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(26px, 4.2vw, 54px); color: #F5EDE2; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 14px; max-width: 640px; overflow-wrap: break-word;">Enterprise Workday teams are still doing too much manually.</h2>
+      <p style="font-family: 'DM Sans', sans-serif; font-size: clamp(14px, 1.2vw, 17px); color: #7A6E64; margin: 0 0 clamp(36px, 5vh, 60px); max-width: 520px; line-height: 1.6;">Manual testing, integration monitoring, approval tracking, reconciliation checks, and cross-system coordination create bottlenecks and risk at every release cycle.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 2px; background: #2A2018;">
+      <div data-reveal="" data-delay="0" style="opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; background: #1A1210; padding: 28px;">
+        <div style="width: 5px; height: 5px; border-radius: 50%; background: #C06840; margin-bottom: 14px;"></div>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 15px; color: #C8BEB4; margin: 0; line-height: 1.55;">Manual testing during every implementation and release cycle</p>
+      </div>
+      <div data-reveal="" data-delay="60" style="opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; background: #1A1210; padding: 28px;">
+        <div style="width: 5px; height: 5px; border-radius: 50%; background: #C06840; margin-bottom: 14px;"></div>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 15px; color: #C8BEB4; margin: 0; line-height: 1.55;">Repeated AMS support tickets for the same recurring issues</p>
+      </div>
+      <div data-reveal="" data-delay="120" style="opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; background: #1A1210; padding: 28px;">
+        <div style="width: 5px; height: 5px; border-radius: 50%; background: #C06840; margin-bottom: 14px;"></div>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 15px; color: #C8BEB4; margin: 0; line-height: 1.55;">Complex integrations with Salesforce, banks, and suppliers — no visibility when they break</p>
+      </div>
+      <div data-reveal="" data-delay="0" style="opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; background: #1A1210; padding: 28px;">
+        <div style="width: 5px; height: 5px; border-radius: 50%; background: #C06840; margin-bottom: 14px;"></div>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 15px; color: #C8BEB4; margin: 0; line-height: 1.55;">Manual approval routing validation across HCM and Finance business processes</p>
+      </div>
+      <div data-reveal="" data-delay="60" style="opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; background: #1A1210; padding: 28px;">
+        <div style="width: 5px; height: 5px; border-radius: 50%; background: #C06840; margin-bottom: 14px;"></div>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 15px; color: #C8BEB4; margin: 0; line-height: 1.55;">Delays testing Hire-to-Retire, Leave, O2C, and P2P flows before every go-live</p>
+      </div>
+      <div data-reveal="" data-delay="120" style="opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; background: #1A1210; padding: 28px;">
+        <div style="width: 5px; height: 5px; border-radius: 50%; background: #C06840; margin-bottom: 14px;"></div>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 15px; color: #C8BEB4; margin: 0; line-height: 1.55;">Lockbox file errors, payment reconciliation failures, and invoice matching issues</p>
+      </div>
+      <div data-reveal="" data-delay="0" style="opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; background: #1A1210; padding: 28px;">
+        <div style="width: 5px; height: 5px; border-radius: 50%; background: #C06840; margin-bottom: 14px;"></div>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 15px; color: #C8BEB4; margin: 0; line-height: 1.55;">Supplier onboarding delays and manual coordination with external platforms</p>
+      </div>
+      <div data-reveal="" data-delay="60" style="opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; background: #1A1210; padding: 28px;">
+        <div style="width: 5px; height: 5px; border-radius: 50%; background: #C06840; margin-bottom: 14px;"></div>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 15px; color: #C8BEB4; margin: 0; line-height: 1.55;">No single place to validate and monitor cross-system ERP process flows</p>
+      </div>
+      <div data-reveal="" data-delay="120" style="opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; background: #1A1210; padding: 28px;">
+        <div style="width: 5px; height: 5px; border-radius: 50%; background: #C06840; margin-bottom: 14px;"></div>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 15px; color: #C8BEB4; margin: 0; line-height: 1.55;">Security, data validation, and worker lifecycle issues surfacing after every Workday update</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES SECTION -->
+<section id="modules" style="background: #F5EDE2; padding: clamp(64px, 8vw, 120px) clamp(20px, 5%, 72px); scroll-margin-top: 60px;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div data-reveal="" style="opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; margin-bottom: clamp(36px, 5vh, 60px);">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px;">
+        <div style="width: 20px; height: 1px; background: #C06840;"></div>
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #7A6E64;">Agentic Frameworks</span>
+      </div>
+      <h2 style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(26px, 4.2vw, 54px); color: #1A1210; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 14px; max-width: 640px; overflow-wrap: break-word;">Plug-and-play automation for every Workday process.</h2>
+      <p style="font-family: 'DM Sans', sans-serif; font-size: clamp(14px, 1.2vw, 17px); color: #5C5248; margin: 0; max-width: 520px; line-height: 1.6;">Four core modules that act as digital process assistants — validating, testing, monitoring, and coordinating your Workday environment automatically.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 20px;">
+      <div data-reveal="" data-delay="0" style="opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; background: #EDE4D8; padding: 36px; border-radius: 2px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #C06840; font-weight: 500;">01</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #A89E94;">HCM</span>
+        </div>
+        <h3 style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(17px, 1.7vw, 22px); color: #1A1210; margin: 0 0 12px; letter-spacing: -0.01em;">Agentic HCM Automation</h3>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #5C5248; margin: 0 0 24px; line-height: 1.6;">Automate Hire-to-Retire, leave workflows, job changes, approval routing, and security validation. The agent validates worker data, checks required fields, verifies routing, and confirms downstream integrations — automatically.</p>
+        <div style="height: 1px; background: #D4C8BC; margin-bottom: 18px;"></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Hire-to-Retire</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Leave &amp; Absence</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Approval Routing</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Security Roles</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Regression Testing</span>
+        </div>
+      </div>
+      <div data-reveal="" data-delay="80" style="opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; background: #EDE4D8; padding: 36px; border-radius: 2px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #C06840; font-weight: 500;">02</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #A89E94;">Finance</span>
+        </div>
+        <h3 style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(17px, 1.7vw, 22px); color: #1A1210; margin: 0 0 12px; letter-spacing: -0.01em;">Agentic Finance Automation</h3>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #5C5248; margin: 0 0 24px; line-height: 1.6;">Orchestrate O2C and P2P workflows, invoice approval routing, payment creation, lockbox validation, and reconciliation checks. Validates customer creation, invoice generation, lockbox receipt, reconciliation rules, and payment matching end-to-end.</p>
+        <div style="height: 1px; background: #D4C8BC; margin-bottom: 18px;"></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Order-to-Cash</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Procure-to-Pay</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Lockbox Validation</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Reconciliation</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Payment Matching</span>
+        </div>
+      </div>
+      <div data-reveal="" data-delay="160" style="opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; background: #EDE4D8; padding: 36px; border-radius: 2px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #C06840; font-weight: 500;">03</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #A89E94;">Integrations</span>
+        </div>
+        <h3 style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(17px, 1.7vw, 22px); color: #1A1210; margin: 0 0 12px; letter-spacing: -0.01em;">Integration Orchestration</h3>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #5C5248; margin: 0 0 24px; line-height: 1.6;">One visibility layer across Workday, Salesforce, banks, supplier portals, and third-party platforms. Monitor process status, integration health, failed steps, pending approvals, and required actions — all in one place.</p>
+        <div style="height: 1px; background: #D4C8BC; margin-bottom: 18px;"></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Salesforce</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Bank Systems</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Supplier Portals</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Lockbox Systems</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Host-to-Host</span>
+        </div>
+      </div>
+      <div data-reveal="" data-delay="240" style="opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; background: #EDE4D8; padding: 36px; border-radius: 2px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #C06840; font-weight: 500;">04</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #A89E94;">Testing</span>
+        </div>
+        <h3 style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(17px, 1.7vw, 22px); color: #1A1210; margin: 0 0 12px; letter-spacing: -0.01em;">Agentic Testing Framework</h3>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: #5C5248; margin: 0 0 24px; line-height: 1.6;">Automate regression testing, UAT, release validation, and end-to-end process testing for Workday implementations and AMS cycles. Covers HCM, Finance, integrations, approval routing, security-based, and negative scenario testing.</p>
+        <div style="height: 1px; background: #D4C8BC; margin-bottom: 18px;"></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Regression Testing</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">UAT Support</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Release Validation</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">End-to-End Testing</span>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; background: #DDD4C8; color: #3A3028; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">Security Testing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTING SERVICES -->
+<section id="services" style="background: #EDE4D8; padding: clamp(64px, 8vw, 120px) clamp(20px, 5%, 72px); scroll-margin-top: 60px;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div data-reveal="" style="opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; margin-bottom: clamp(36px, 5vh, 60px);">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px;">
+        <div style="width: 20px; height: 1px; background: #C06840;"></div>
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #7A6E64;">Consulting Services</span>
+      </div>
+      <h2 style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(26px, 4.2vw, 54px); color: #1A1210; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 14px; max-width: 640px; overflow-wrap: break-word;">Hands-on Workday expertise, when you need it.</h2>
+      <p style="font-family: 'DM Sans', sans-serif; font-size: clamp(14px, 1.2vw, 17px); color: #5C5248; margin: 0; max-width: 520px; line-height: 1.6;">Freelance and advisory services across the full Workday stack — from integration troubleshooting to ERP modernization strategy.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
+      <div data-reveal="" data-delay="0" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; background: #F5EDE2; padding: 28px; border-radius: 2px;">
+        <h3 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: #1A1210; margin: 0 0 10px; letter-spacing: -0.01em;">Workday Integration Support</h3>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #5C5248; margin: 0 0 18px; line-height: 1.55;">Studio, EIB, Core Connectors, Document Transformation, APIs, SFTP, custom reports, calculated fields, bank and Salesforce integrations, error troubleshooting.</p>
+        <div style="height: 1px; background: #D4C8BC; margin-bottom: 12px;"></div>
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; color: #C06840; letter-spacing: 0.08em; text-transform: uppercase;">Integration</span>
+      </div>
+      <div data-reveal="" data-delay="60" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; background: #F5EDE2; padding: 28px; border-radius: 2px;">
+        <h3 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: #1A1210; margin: 0 0 10px; letter-spacing: -0.01em;">AMS Support</h3>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #5C5248; margin: 0 0 18px; line-height: 1.55;">Production incident support, business process issues, integration failures, report issues, security and access issues, defect fixing, regression testing, and release support.</p>
+        <div style="height: 1px; background: #D4C8BC; margin-bottom: 12px;"></div>
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; color: #C06840; letter-spacing: 0.08em; text-transform: uppercase;">AMS</span>
+      </div>
+      <div data-reveal="" data-delay="120" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; background: #F5EDE2; padding: 28px; border-radius: 2px;">
+        <h3 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: #1A1210; margin: 0 0 10px; letter-spacing: -0.01em;">Implementation Support</h3>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #5C5248; margin: 0 0 18px; line-height: 1.55;">New implementations, rollouts, tenant validation, requirement gathering, integration design, test planning, UAT support, cutover, go-live, and hypercare.</p>
+        <div style="height: 1px; background: #D4C8BC; margin-bottom: 12px;"></div>
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; color: #C06840; letter-spacing: 0.08em; text-transform: uppercase;">Implementation</span>
+      </div>
+      <div data-reveal="" data-delay="0" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; background: #F5EDE2; padding: 28px; border-radius: 2px;">
+        <h3 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: #1A1210; margin: 0 0 10px; letter-spacing: -0.01em;">Workday HCM Services</h3>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #5C5248; margin: 0 0 18px; line-height: 1.55;">Hire-to-Retire, leave and absence, onboarding, job changes, worker data, security configuration, business process design, HCM reporting, and testing.</p>
+        <div style="height: 1px; background: #D4C8BC; margin-bottom: 12px;"></div>
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; color: #C06840; letter-spacing: 0.08em; text-transform: uppercase;">HCM</span>
+      </div>
+      <div data-reveal="" data-delay="60" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; background: #F5EDE2; padding: 28px; border-radius: 2px;">
+        <h3 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: #1A1210; margin: 0 0 10px; letter-spacing: -0.01em;">Workday Finance Services</h3>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #5C5248; margin: 0 0 18px; line-height: 1.55;">O2C, P2P, supplier onboarding, customer creation, invoice processing, payment processing, bank files, lockbox, reconciliation, approval routing, and finance reporting.</p>
+        <div style="height: 1px; background: #D4C8BC; margin-bottom: 12px;"></div>
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; color: #C06840; letter-spacing: 0.08em; text-transform: uppercase;">Finance</span>
+      </div>
+      <div data-reveal="" data-delay="120" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; background: #F5EDE2; padding: 28px; border-radius: 2px;">
+        <h3 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: #1A1210; margin: 0 0 10px; letter-spacing: -0.01em;">Extend, Reporting &amp; Prism</h3>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #5C5248; margin: 0 0 18px; line-height: 1.55;">Workday Extend apps, custom dashboards, advanced reports, calculated fields, Prism analytics, operational reports, leadership reporting, and data validation dashboards.</p>
+        <div style="height: 1px; background: #D4C8BC; margin-bottom: 12px;"></div>
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; color: #C06840; letter-spacing: 0.08em; text-transform: uppercase;">Analytics</span>
+      </div>
+      <div data-reveal="" data-delay="60" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; background: #F5EDE2; padding: 28px; border-radius: 2px;">
+        <h3 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: #1A1210; margin: 0 0 10px; letter-spacing: -0.01em;">ERP Advisory</h3>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #5C5248; margin: 0 0 18px; line-height: 1.55;">ERP modernization, automation roadmaps, testing strategy, integration governance, release governance, and operational risk reduction — grounded in 15+ years of Workday and PeopleSoft experience.</p>
+        <div style="height: 1px; background: #D4C8BC; margin-bottom: 12px;"></div>
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; color: #C06840; letter-spacing: 0.08em; text-transform: uppercase;">Advisory</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section id="usecases" style="background: #1A1210; padding: clamp(64px, 8vw, 120px) clamp(20px, 5%, 72px); scroll-margin-top: 60px;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div data-reveal="" style="opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; margin-bottom: clamp(36px, 5vh, 60px);">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px;">
+        <div style="width: 20px; height: 1px; background: #C06840;"></div>
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5A4E44;">Real-World Applications</span>
+      </div>
+      <h2 style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(26px, 4.2vw, 54px); color: #F5EDE2; line-height: 1.1; letter-spacing: -0.02em; margin: 0; max-width: 640px; overflow-wrap: break-word;">Where agentic automation makes an immediate difference.</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px 32px;">
+      <div data-reveal="" data-delay="0" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; border-top: 1px solid #2A2018; padding-top: 20px;">
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #C06840; display: block; margin-bottom: 10px;">01</span>
+        <h4 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; color: #F5EDE2; margin: 0 0 8px; letter-spacing: -0.01em;">Hire-to-Retire Automation</h4>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6A5E54; margin: 0; line-height: 1.55;">Full worker lifecycle validation from hire through exit — every step confirmed automatically.</p>
+      </div>
+      <div data-reveal="" data-delay="60" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; border-top: 1px solid #2A2018; padding-top: 20px;">
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #C06840; display: block; margin-bottom: 10px;">02</span>
+        <h4 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; color: #F5EDE2; margin: 0 0 8px; letter-spacing: -0.01em;">Leave Process Automation</h4>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6A5E54; margin: 0; line-height: 1.55;">Eligibility checks, balance validation, manager approval routing, and payroll impact — end-to-end.</p>
+      </div>
+      <div data-reveal="" data-delay="120" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; border-top: 1px solid #2A2018; padding-top: 20px;">
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #C06840; display: block; margin-bottom: 10px;">03</span>
+        <h4 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; color: #F5EDE2; margin: 0 0 8px; letter-spacing: -0.01em;">Salesforce → Workday</h4>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6A5E54; margin: 0; line-height: 1.55;">Validate customer creation, contract data flow, and invoice generation as Salesforce feeds Workday Finance.</p>
+      </div>
+      <div data-reveal="" data-delay="0" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; border-top: 1px solid #2A2018; padding-top: 20px;">
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #C06840; display: block; margin-bottom: 10px;">04</span>
+        <h4 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; color: #F5EDE2; margin: 0 0 8px; letter-spacing: -0.01em;">Invoice Approval Routing</h4>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6A5E54; margin: 0; line-height: 1.55;">Monitor invoice creation, approval chains, and payment matching to confirm Finance workflows close correctly.</p>
+      </div>
+      <div data-reveal="" data-delay="60" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; border-top: 1px solid #2A2018; padding-top: 20px;">
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #C06840; display: block; margin-bottom: 10px;">05</span>
+        <h4 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; color: #F5EDE2; margin: 0 0 8px; letter-spacing: -0.01em;">Lockbox &amp; Reconciliation</h4>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6A5E54; margin: 0; line-height: 1.55;">Track bank file receipt, lockbox processing, and reconciliation rules — catch errors before they compound.</p>
+      </div>
+      <div data-reveal="" data-delay="120" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; border-top: 1px solid #2A2018; padding-top: 20px;">
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #C06840; display: block; margin-bottom: 10px;">06</span>
+        <h4 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; color: #F5EDE2; margin: 0 0 8px; letter-spacing: -0.01em;">Supplier Onboarding</h4>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6A5E54; margin: 0; line-height: 1.55;">Validate supplier data, onboarding steps, and portal connectivity to reduce delays and failures.</p>
+      </div>
+      <div data-reveal="" data-delay="0" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; border-top: 1px solid #2A2018; padding-top: 20px;">
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #C06840; display: block; margin-bottom: 10px;">07</span>
+        <h4 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; color: #F5EDE2; margin: 0 0 8px; letter-spacing: -0.01em;">Host-to-Host Banking</h4>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6A5E54; margin: 0; line-height: 1.55;">Monitor file transmission, confirm delivery, and flag failures before they affect payment runs.</p>
+      </div>
+      <div data-reveal="" data-delay="60" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; border-top: 1px solid #2A2018; padding-top: 20px;">
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #C06840; display: block; margin-bottom: 10px;">08</span>
+        <h4 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; color: #F5EDE2; margin: 0 0 8px; letter-spacing: -0.01em;">PO &amp; Three-Way Matching</h4>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6A5E54; margin: 0; line-height: 1.55;">Automate PO, receipt, and invoice matching validation across Procure-to-Pay.</p>
+      </div>
+      <div data-reveal="" data-delay="120" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; border-top: 1px solid #2A2018; padding-top: 20px;">
+        <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #C06840; display: block; margin-bottom: 10px;">09</span>
+        <h4 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; color: #F5EDE2; margin: 0 0 8px; letter-spacing: -0.01em;">Payment Creation &amp; Matching</h4>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #6A5E54; margin: 0; line-height: 1.55;">Validate payment run creation, confirm routing and approval, and verify matching end-to-end.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section style="background: #F5EDE2; padding: clamp(64px, 8vw, 120px) clamp(20px, 5%, 72px);">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div data-reveal="" style="opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; display: flex; flex-wrap: wrap; gap: clamp(32px, 6%, 80px); align-items: flex-start;">
+      <div style="flex: 0 0 auto;">
+        <div style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(80px, 12vw, 156px); line-height: 1; letter-spacing: -0.04em; color: #C06840;">15+</div>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: clamp(13px, 1.1vw, 16px); color: #7A6E64; margin: 6px 0 0; letter-spacing: 0.02em;">Years of ERP experience</p>
+      </div>
+      <div style="flex: 1 1 280px;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px;">
+          <div style="width: 20px; height: 1px; background: #C06840;"></div>
+          <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #7A6E64;">Why Workday AgenticOps</span>
+        </div>
+        <h2 style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(20px, 2.8vw, 36px); color: #1A1210; margin: 0 0 14px; letter-spacing: -0.02em; line-height: 1.2; overflow-wrap: break-word;">ERP depth. Automation intelligence.</h2>
+        <p style="font-family: 'DM Sans', sans-serif; font-size: clamp(14px, 1.2vw, 16px); color: #5C5248; margin: 0 0 28px; line-height: 1.65;">Workday AgenticOps combines 15+ years of hands-on ERP experience across Workday and PeopleSoft with modern agentic AI-based process automation. Not a generalist consultancy. Not a generic AI tool. A specific practice built for Workday teams.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px;">
+          <div style="background: #EDE4D8; padding: 18px; border-radius: 2px;">
+            <p style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; color: #1A1210; margin: 0 0 6px; letter-spacing: -0.01em;">Workday-Native</p>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #5C5248; margin: 0; line-height: 1.5;">Deep expertise in HCM, Finance, Studio, EIB, Prism, and Extend.</p>
+          </div>
+          <div style="background: #EDE4D8; padding: 18px; border-radius: 2px;">
+            <p style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; color: #1A1210; margin: 0 0 6px; letter-spacing: -0.01em;">PeopleSoft Background</p>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #5C5248; margin: 0; line-height: 1.5;">Legacy-to-modern ERP transition expertise that informs how we work today.</p>
+          </div>
+          <div style="background: #EDE4D8; padding: 18px; border-radius: 2px;">
+            <p style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; color: #1A1210; margin: 0 0 6px; letter-spacing: -0.01em;">Real Consulting Depth</p>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #5C5248; margin: 0; line-height: 1.5;">Hands-on across implementations, AMS, integrations, testing, and production support.</p>
+          </div>
+          <div style="background: #EDE4D8; padding: 18px; border-radius: 2px;">
+            <p style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; color: #1A1210; margin: 0 0 6px; letter-spacing: -0.01em;">Agentic-First</p>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #5C5248; margin: 0; line-height: 1.5;">AI-based automation frameworks purpose-built for Workday workflows, not retrofitted.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section id="contact" style="background: #C06840; padding: clamp(64px, 8vw, 120px) clamp(20px, 5%, 72px); scroll-margin-top: 60px;">
+  <div style="max-width: 780px; margin: 0 auto; text-align: center;">
+    <div data-reveal="" style="opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease;">
+      <h2 style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(30px, 5vw, 66px); color: #F5EDE2; line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 18px; overflow-wrap: break-word;">Ready to automate your Workday operations?</h2>
+      <p style="font-family: 'DM Sans', sans-serif; font-size: clamp(15px, 1.3vw, 18px); color: rgba(245,237,226,0.72); margin: 0 0 36px; line-height: 1.6;">Book a consultation to explore how Workday AgenticOps can simplify HCM, Finance, integrations, testing, and ERP support for your team.</p>
+      <a href="mailto:contactus@workdayagenticops.com" style="display: inline-block; font-family: 'DM Sans', sans-serif; font-size: clamp(15px, 1.4vw, 18px); font-weight: 500; color: #C06840; background: #F5EDE2; text-decoration: none; padding: 16px 36px; border-radius: 3px; margin-bottom: 20px; letter-spacing: -0.01em;">Book a Consultation →</a>
+      <p style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: rgba(245,237,226,0.5); margin: 0;">Or reach us at <a href="mailto:contactus@workdayagenticops.com" style="color: rgba(245,237,226,0.8); text-decoration: none; border-bottom: 1px solid rgba(245,237,226,0.35); padding-bottom: 1px;">contactus@workdayagenticops.com</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background: #1A1210; padding: clamp(28px, 4vh, 48px) clamp(20px, 5%, 72px);">
+  <div style="max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+    <div>
+      <div style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; color: #F5EDE2; margin-bottom: 4px;">Workday <span style="color: #C06840;">AgenticOps</span></div>
+      <p style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #3A3028; margin: 0;">Agentic automation and consulting for enterprise Workday.</p>
+    </div>
+    <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
+      <a href="#modules" style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #3A3028; text-decoration: none;">Frameworks</a>
+      <a href="#services" style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #3A3028; text-decoration: none;">Services</a>
+      <a href="#usecases" style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #3A3028; text-decoration: none;">Use Cases</a>
+      <a href="#contact" style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #3A3028; text-decoration: none;">Contact</a>
+      <span style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #2A2018;">© 2025 Workday AgenticOps</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        var el = entry.target;
+        var delay = parseInt(el.dataset.delay || '0', 10);
+        setTimeout(function () {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }, delay);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('[data-reveal]').forEach(function (el) { observer.observe(el); });
+
+  // Nav frosted glass on scroll
+  var nav = document.getElementById('site-nav');
+  if (nav) {
+    var onScroll = function () {
+      if (window.scrollY > 40) {
+        nav.style.background = 'rgba(245,237,226,0.96)';
+        nav.style.backdropFilter = 'blur(16px)';
+        nav.style.webkitBackdropFilter = 'blur(16px)';
+        nav.style.borderBottom = '1px solid rgba(212,200,188,0.55)';
+      } else {
+        nav.style.background = 'transparent';
+        nav.style.backdropFilter = 'none';
+        nav.style.webkitBackdropFilter = 'none';
+        nav.style.borderBottom = 'none';
+      }
+    };
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+  }
+</script>
+</body>
+</html>
